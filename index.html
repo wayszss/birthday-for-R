@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Rohayu 💜</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  color: white;
+  text-align: center;
+  overflow: hidden;
+  background: radial-gradient(circle at bottom, #0d1b2a, #000);
+}
+
+/* GALAXY */
+.stars, .stars2, .stars3 {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background-repeat: repeat;
+  z-index: -1;
+}
+.stars { background-image: radial-gradient(2px 2px white, transparent); animation: move 50s linear infinite; }
+.stars2 { background-image: radial-gradient(1.5px 1.5px #aaa, transparent); animation: move 100s linear infinite; }
+.stars3 { background-image: radial-gradient(1px 1px #555, transparent); animation: move 150s linear infinite; }
+
+@keyframes move {
+  from { transform: translateY(0); }
+  to { transform: translateY(-2000px); }
+}
+
+/* PAGE */
+.page {
+  display: none;
+  padding: 40px 20px;
+}
+.active {
+  display: block;
+}
+
+/* INPUT */
+input {
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  text-align: center;
+  font-size: 16px;
+}
+
+button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #ff9de2;
+  cursor: pointer;
+}
+
+/* ANIMATION */
+.bounce {
+  font-size: 50px;
+  animation: bounce 1s infinite;
+}
+@keyframes bounce {
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+}
+
+.fade {
+  animation: fadeIn 1s ease;
+}
+@keyframes fadeIn {
+  from {opacity:0;}
+  to {opacity:1;}
+}
+
+/* PHOTO GRID */
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.gallery img {
+  width: 120px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 15px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+<div class="stars2"></div>
+<div class="stars3"></div>
+
+<!-- AUDIO -->
+<audio id="music" loop>
+  <source src="perfect.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <div class="bounce">🌙✨</div>
+  <h2>hi girl, ayo tebak kode nya berapa?</h2>
+  
+  <input type="password" id="password" placeholder="Masukkan kode">
+  <br>
+  <button onclick="checkPassword()">Masuk</button>
+  
+  <p style="font-size:12px;">clue: ur birthday</p>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <div class="bounce">🐰💖</div>
+  <h2>hi</h2>
+  <p>hai beautifull girll...</p>
+  <button onclick="nextPage(3)">tap disini</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <p class="fade">
+  happy birthday my girl, my haven 🤍<br><br>
+  terimakasih sudah menjadi tempat ku pulang,<br><br>
+
+  Di hari spesialmu ini, aku cuma ingin kamu tahu...<br>
+  kamu adalah rumah terbaik yang pernah aku temukan.<br>
+  Terima kasih sudah selalu ada, selalu sabar, dan selalu menenangkan.<br>
+  Semoga bahagiamu selalu bertambah, seperti rasa sayangku ke kamu ❤️<br><br>
+
+  Di antara milyaran bintang di semesta ini,<br>
+  aku tetap memilih kamu sebagai yang paling bersinar ✨<br>
+  Kamu adalah tempatku pulang, tenang, dan bahagia.<br>
+  Semoga hari-harimu selalu seindah galaksi malam ini.<br>
+  Aku sayang kamu, selalu 💖
+  </p>
+
+  <button onclick="nextPage(4)">lanjut</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+  <h2>our memories 🌌</h2>
+
+  <div class="gallery">
+    <img src="foto1.jpg">
+    <img src="foto2.jpg">
+    <img src="foto3.jpg">
+    <img src="foto4.jpg">
+  </div>
+
+  <p style="margin-top:20px;">forever with you 💜</p>
+</div>
+
+<script>
+function nextPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page' + page).classList.add('active');
+}
+
+/* PASSWORD */
+function checkPassword() {
+  let pass = document.getElementById("password").value;
+  if(pass === "2403") {
+    nextPage(2);
+    document.getElementById("music").play();
+  } else {
+    alert("kode salah 😝");
+  }
+}
+</script>
+
+</body>
+</html>
